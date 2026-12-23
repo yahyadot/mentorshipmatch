@@ -16,7 +16,7 @@ export default async function Register({ searchParams }) {
             "&email=" + encodeURIComponent(email) +
             "&role=" + encodeURIComponent(role) +
             "&message=";
-            
+
         if (!name) {
             redirect(back + encodeURIComponent("Please enter your full name."));
         }
@@ -62,21 +62,30 @@ export default async function Register({ searchParams }) {
         }
     }
 
+    let messageColor;
+
+    if (message === "Account created!") {
+        messageColor = "text-center mb-3 text-green-500";
+    }
+    else {
+        messageColor = "text-center mb-3 text-red-500";
+    }
+
     return (
-        <main>
-            <h1>Register Now!</h1>
-            <p>Sign up to create your account.</p>
-            {message && <p>{message}</p>}
-            <form action={createAccount}>
-                <input name="fullname" type="text" placeholder="Full Name" defaultValue={name} />
-                <select key={role} name="role" defaultValue={role}>
+        <main className="p-8 max-w-md mx-auto w-full">
+            <h1 className="text-3xl font-bold mb-2 text-center">Register Now!</h1>
+            <p className="text-center mb-4">Sign up to create your account.</p>
+            {message && <p className={messageColor}>{message}</p>}
+            <form action={createAccount} className="flex flex-col gap-3">
+                <input name="fullname" type="text" placeholder="Full Name" defaultValue={name} className="border rounded p-2" />
+                <select key={role} name="role" defaultValue={role} className="border rounded p-2 bg-background">
                     <option value="">Choose a role</option>
                     <option value="student">Student</option>
                     <option value="mentor">Mentor</option>
                 </select>
-                <input name="email" type="email" placeholder="Email" defaultValue={email} />
-                <input name="password" type="password" placeholder="Password" />
-                <button type="submit">Create Account</button>
+                <input name="email" type="email" placeholder="Email" defaultValue={email} className="border rounded p-2" />
+                <input name="password" type="password" placeholder="Password" className="border rounded p-2" />
+                <button type="submit" className="bg-blue-600 text-white rounded p-2 font-bold">Create Account</button>
             </form>
         </main>
     )
