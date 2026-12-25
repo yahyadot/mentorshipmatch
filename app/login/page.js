@@ -1,6 +1,8 @@
 import { createClient } from "@/lib/supabase";
+import { redirect } from "next/navigation";
 
-export default function Login() {
+export default async function Login({ searchParams }) {
+    const { message } = await searchParams;
 
     async function LogIn(formData) {
         "use server";
@@ -16,22 +18,31 @@ export default function Login() {
         console.log(logEmail);
 
         if (error) {
-            console.log(error.message);
+            redirect("/login?message=" + encodeURIComponent(error.message));
         }
         else {
-            console.log("Login success")
+            redirect("/login?message=" + encodeURIComponent("Login success!"));
         }
+    }
+    
+    let messageColor;
+
+    if (message === "Login success!") {
+        messageColor = "text-center mb-3 text-green-500";
+    }
+    else {
+        messageColor = "text-center mb-3 text-red-500";
     }
 
     return (
-        <main>
-            <h1>Log in</h1>
-            <p>Use your information from the sign up to log in</p>
-
-            <form action={LogIn}>
-                <input name="email" type="email" placeholder="Email" />
-                <input name="password" type="password" placeholder="Password" />
-                <button type="submit">Log in</button>
+        <main className="p-8 max-w-md mx-auto w-full">
+            <h1 className="text-3xl font-bold mb-2 text-center">Log in</h1>
+            <p className="text-center mb-4">Please use the credentials you created during registration to sign in.</p>
+            {message && <p className={messageColor}>{message}</p>}
+            <form action={LogIn} className="flex flex-col gap-3">
+                <input name="email" type="email" placeholder="Email" className="border rounded p-2" />
+                <input name="password" type="password" placeholder="Password" className="border rounded p-2" />
+                <button type="submit" className="bg-blue-600 text-white rounded p-2 font-bold">Log in</button>
             </form>
         </main>
     );
