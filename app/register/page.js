@@ -65,27 +65,27 @@ export default async function Register({ searchParams }) {
     let messageColor;
 
     if (message === "Account created!") {
-        messageColor = "text-center mb-3 text-green-500";
+        messageColor = "text-center mb-3 text-green-700";
     }
     else {
-        messageColor = "text-center mb-3 text-red-500";
+        messageColor = "text-center mb-3 text-red-600";
     }
 
     return (
-        <main className="p-8 max-w-md mx-auto w-full">
+        <main className="p-8 max-w-md mx-auto w-full my-8 bg-white rounded-xl border-t-4 border-gold">
             <h1 className="text-3xl font-bold mb-2 text-center">Register Now!</h1>
             <p className="text-center mb-4">Sign up to create your account.</p>
             {message && <p className={messageColor}>{message}</p>}
             <form action={createAccount} className="flex flex-col gap-3">
-                <input name="fullname" type="text" placeholder="Full Name" defaultValue={name} className="border rounded p-2" />
-                <select key={role} name="role" defaultValue={role} className="border rounded p-2 bg-background">
+                <input name="fullname" type="text" placeholder="Full Name" defaultValue={name} className="border border-slate-300 rounded p-2" />
+                <select key={role} name="role" defaultValue={role} className="border border-slate-300 rounded p-2 bg-white">
                     <option value="">Choose a role</option>
                     <option value="student">Student</option>
                     <option value="mentor">Mentor</option>
                 </select>
-                <input name="email" type="email" placeholder="Email" defaultValue={email} className="border rounded p-2" />
-                <input name="password" type="password" placeholder="Password" className="border rounded p-2" />
-                <button type="submit" className="bg-blue-600 text-white rounded p-2 font-bold">Create Account</button>
+                <input name="email" type="email" placeholder="Email" defaultValue={email} className="border border-slate-300 rounded p-2" />
+                <input name="password" type="password" placeholder="Password" className="border border-slate-300 rounded p-2" />
+                <button type="submit" className="bg-navy text-white rounded p-2 font-bold">Create Account</button>
             </form>
         </main>
     )
