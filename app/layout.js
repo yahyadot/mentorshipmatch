@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         {children}
         <footer className="mt-auto p-8 text-sm">
-          Chapter: TBD | Team: Yahya Hasan and Lynwood Brown | Theme: TBD | School: Liberty High School | Frisco, Texas | 2026
+          Chapter: 2 | Team: Yahya Hasan and Lynwood Brown | Theme: TBD | School: Liberty High School | Frisco, Texas | 2026
         </footer>
       </body>
     </html>
