@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase";
 import { redirect } from "next/navigation";
 
 export default async function Register({ searchParams }) {
-    const { message, name, email, role } = await searchParams;
+    const { message, name, username, email, role } = await searchParams;
 
     async function createAccount(formData) {
         "use server";
@@ -10,15 +10,23 @@ export default async function Register({ searchParams }) {
         const email = formData.get("email");
         const pass = formData.get("password");
         const role = formData.get("role");
+        const username = formData.get("username").toLowerCase();
         console.log(name, role, email);
 
         const back = "/register?name=" + encodeURIComponent(name) +
+            "&username=" + encodeURIComponent(username) +
             "&email=" + encodeURIComponent(email) +
             "&role=" + encodeURIComponent(role) +
             "&message=";
 
         if (!name) {
             redirect(back + encodeURIComponent("Please enter your full name."));
+        }
+        else if (!username) {
+            redirect(back + encodeURIComponent("Please enter a username."));
+        }
+        else if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+            redirect(back + encodeURIComponent("Username must be 3-20 characters long and contain only lowercase letters, numbers, or underscores."));
         }
         else if (!role) {
             redirect(back + encodeURIComponent("Please choose student or mentor."));
@@ -35,6 +43,12 @@ export default async function Register({ searchParams }) {
         else {
             const supabase = await createClient();
 
+            const { data: taken } = await supabase.rpc("username_taken", { name: username });
+
+            if (taken) {
+                redirect(back + encodeURIComponent("Username is taken."));
+            }
+
             const { data, error } = await supabase.auth.signUp({
                 email: email,
                 password: pass,
@@ -48,6 +62,7 @@ export default async function Register({ searchParams }) {
                 const { error: profileError } = await supabase.from("profiles").insert({
                     id: data.user.id,
                     full_name: name,
+                    username: username,
                     role: role,
                 });
 
@@ -78,6 +93,7 @@ export default async function Register({ searchParams }) {
             {message && <p className={messageColor}>{message}</p>}
             <form action={createAccount} className="flex flex-col gap-3">
                 <input name="fullname" type="text" placeholder="Full Name" defaultValue={name} className="border border-slate-300 rounded p-2" />
+                <input name="username" type="text" placeholder="Username" defaultValue={username} className="border border-slate-300 rounded p-2" />
                 <select key={role} name="role" defaultValue={role} className="border border-slate-300 rounded p-2 bg-white">
                     <option value="">Choose a role</option>
                     <option value="student">Student</option>
