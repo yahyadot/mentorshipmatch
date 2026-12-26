@@ -1,0 +1,43 @@
+"use server";
+import { createClient } from "@/lib/supabase";
+import { revalidatePath } from "next/cache";
+
+export async function saveBannerColor(formData) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return "Please log in again.";
+
+    const changes = { banner_color: formData.get("color") };
+    const image = formData.get("image");
+
+    if (image.size > 0) {
+        const path = `${user.id}/${Date.now()}`;
+        const { error: uploadError } = await supabase.storage.from("banners").upload(path, image);
+        if (uploadError) return uploadError.message;
+        changes.banner_url = supabase.storage.from("banners").getPublicUrl(path).data.publicUrl;
+    }
+
+    const { error } = await supabase.from("profiles").update(changes).eq("id", user.id);
+    if (error) return error.message;
+
+    revalidatePath("/profile");
+}
+
+export async function saveAvatar(formData) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return "Please log in again.";
+
+    const image = formData.get("image");
+    if (image.size === 0) return "Please choose a picture.";
+
+    const path = `${user.id}/avatar-${Date.now()}`;
+    const { error: uploadError } = await supabase.storage.from("banners").upload(path, image);
+    if (uploadError) return uploadError.message;
+
+    const url = supabase.storage.from("banners").getPublicUrl(path).data.publicUrl;
+    const { error } = await supabase.from("profiles").update({ avatar_url: url }).eq("id", user.id);
+    if (error) return error.message;
+
+    revalidatePath("/profile");
+}

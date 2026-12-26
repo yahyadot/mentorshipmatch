@@ -40,7 +40,7 @@ export default async function Login({ searchParams }) {
             redirect("/login?message=" + encodeURIComponent("Wrong login or password."));
         }
         else {
-            redirect("/login?message=" + encodeURIComponent("Login success!"));
+            redirect("/profile");
         }
     }
 
