@@ -41,3 +41,22 @@ export async function saveAvatar(formData) {
 
     revalidatePath("/profile");
 }
+
+export async function saveInfo(formData) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return "Please log in again.";
+
+    const { error } = await supabase
+        .from("profiles")
+        .update({
+            interests: formData.get("interests"),
+            goals: formData.get("goals"),
+            info_color: formData.get("color"),
+            about: formData.get("about"),
+        })
+        .eq("id", user.id);
+    if (error) return error.message;
+
+    revalidatePath("/profile");
+}

@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase";
 import { redirect } from "next/navigation";
 import BannerPencil from "./BannerPencil";
 import AvatarPencil from "./AvatarPencil";
+import InfoPencil from "./InfoPencil";
 
 export default async function Profile() {
 
@@ -22,9 +23,9 @@ export default async function Profile() {
         <main className="w-full flex-1 flex flex-col">
             <div className=" grid md:grid-cols-3 flex-1">
 
-                <div className="md:col-span-2 relative">
+                <div className="md:col-span-2 relative" style={{ backgroundColor: profile.info_color }}>
                     <button className="absolute bg-red-600 top-52 right-4 text-white rounded-full px-4 py-2">Report</button>
-                    <button className="absolute w-7 h-7 bottom-4 right-4 border border-black text-black">✎</button>
+                    <InfoPencil interests={profile.interests} goals={profile.goals} color={profile.info_color} about={profile.about} />
 
                     <div className="h-48 bg-cover bg-center" style={{
                         backgroundColor: profile.banner_color || "#1f3a6e",
@@ -48,12 +49,20 @@ export default async function Profile() {
 
                         <p className="text-slate-500">@{profile.username}</p>
                         <h2 className="font-bold">{profile.role}</h2>
-                        <p>Information</p>
+                        <h2 className="text-xl font-bold mt-3">About Me</h2>
+                        <p className="whitespace-pre-line">{profile.about || "None"}</p>
+                        <h2 className="text-xl font-bold mt-3">Career Goals</h2>
+                        <p className="whitespace-pre-line">{profile.goals || "None"}</p>
+                        <h2 className="text-xl font-bold mt-3">Interests</h2>
 
-                        <div className="flex gap-2 mt-2">
-                            <span className="bg-white rounded-full px-3 py-1 text-sm">Engineering</span>
-                            <span className="bg-white rounded-full px-3 py-1 text-sm">Calculus</span>
-                            <span className="bg-white rounded-full px-3 py-1 text-sm">Physics</span>
+                        <div className="flex flex-wrap gap-2 mt-2">
+                            {profile.interests ? (
+                                profile.interests.split(",").filter(Boolean).map((tag, i) => (
+                                    <span key={i} className="bg-white rounded-full px-3 py-1 text-sm">{tag}</span>
+                                ))
+                            ) : (
+                                <p>None</p>
+                            )}
                         </div>
 
                         <button className="bg-navy text-white rounded-full px-4 py-2 mt-2">Request Mentor</button>
