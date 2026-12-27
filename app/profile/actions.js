@@ -60,3 +60,25 @@ export async function saveInfo(formData) {
 
     revalidatePath("/profile");
 }
+
+export async function saveSchedule(formData) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return "Please log in again.";
+
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const schedule = {};
+    for (const day of days) schedule[day] = formData.get(day);
+
+    const { error } = await supabase
+        .from("profiles")
+        .update({
+            schedule,
+            schedule_color: formData.get("color"),
+            schedule_notes: formData.get("notes"),
+        })
+        .eq("id", user.id);
+    if (error) return error.message;
+
+    revalidatePath("/profile");
+}

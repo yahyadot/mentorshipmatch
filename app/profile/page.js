@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import BannerPencil from "./BannerPencil";
 import AvatarPencil from "./AvatarPencil";
 import InfoPencil from "./InfoPencil";
+import SchedulePencil from "./SchedulePencil";
 
 export default async function Profile() {
 
@@ -74,16 +75,13 @@ export default async function Profile() {
 
                 </div>
 
-                <div className="relative flex flex-col justify-center items-center p-6 bg-navy/5 border-l-4 border-gold gap-5 text-lg">
+                <div className="relative flex flex-col justify-center items-center p-6 bg-navy/5 border-l-4 border-gold gap-5 text-lg" style={{ backgroundColor: profile.schedule_color }}>
                     <h1 className="text-2xl font-bold mb-2">Schedule</h1>
-                    <p>Monday - 7AM - 9PM</p>
-                    <p>Tuesday - 7AM - 12PM</p>
-                    <p>Wednesday - 9AM - 10PM</p>
-                    <p>Thursday - 11AM - 5PM</p>
-                    <p>Friday - 3PM - 6PM</p>
-                    <p>Saturday - Unavailable</p>
-                    <p>Sunday - 5AM - 4PM</p>
-                    <button className="absolute w-7 h-7 bottom-4 right-4 border border-black text-black">✎</button>
+                    {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((day) => (
+                        <p key={day}>{day} - {profile.schedule?.[day] || "Unavailable"}</p>
+                    ))}
+                    <p className="whitespace-pre-line text-center">Notes: {profile.schedule_notes || "None"}</p>
+                    <SchedulePencil schedule={profile.schedule} color={profile.schedule_color} notes={profile.schedule_notes} />
                 </div>
 
             </div>
