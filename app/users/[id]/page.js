@@ -3,6 +3,7 @@ import { redirect, notFound } from "next/navigation";
 import ChatBox from "./ChatBox";
 import SafetyButtons from "./SafetyButtons";
 import { requestMentor } from "./actions";
+import Reviews from "@/app/Reviews";
 
 export default async function UserProfile({ params, searchParams }) {
     const { chat } = await searchParams;
@@ -69,8 +70,7 @@ export default async function UserProfile({ params, searchParams }) {
                         <ChatBox otherId={profile.id} name={profile.full_name} avatar={profile.avatar_url} startOpen={chat === "1"} />
                     </div>
 
-                    <h2 className="text-2xl font-bold mt-6">Reviews</h2>
-                    <p>No reviews yet.</p>
+                    {profile.role === "mentor" && <Reviews mentorId={profile.id} />}
                 </div>
             </div>
 

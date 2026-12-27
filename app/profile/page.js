@@ -5,6 +5,7 @@ import AvatarPencil from "./AvatarPencil";
 import InfoPencil from "./InfoPencil";
 import SchedulePencil from "./SchedulePencil";
 import Link from "next/link";
+import Reviews from "@/app/Reviews";
 
 export default async function Profile() {
 
@@ -74,9 +75,7 @@ export default async function Profile() {
 
 
 
-                        <h2 className="text-2xl font-bold mt-6">Reviews</h2>
-                        <p className="text-gold text-xl">☆☆☆☆☆</p>
-                        <p>No reviews yet.</p>
+                        {profile.role === "mentor" && <Reviews mentorId={profile.id} />}
                     </div>
 
                 </div>
