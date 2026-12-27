@@ -1,5 +1,6 @@
 "use server";
 import { createClient } from "@/lib/supabase";
+import { revalidatePath } from "next/cache";
 
 export async function getMessages(otherId) {
     const supabase = await createClient();
@@ -15,5 +16,20 @@ export async function getMessages(otherId) {
 export async function sendMessage(otherId, body) {
     const supabase = await createClient();
     const { error } = await supabase.from("messages").insert({ receiver_id: otherId, body });
+    if (error) return "Message could not be sent."
+}
+
+export async function sendReport(otherId, reason) {
+    const supabase = await createClient();
+    const { error } = await supabase.from("reports").insert({ reported_id: otherId, reason });
     if (error) return error.message;
+}
+
+export async function setBlocked(otherId, block) {
+    const supabase = await createClient();
+    const { error } = block
+        ? await supabase.from("blocks").insert({ blocked_id: otherId })
+        : await supabase.from("blocks").delete().eq("blocked_id", otherId);
+    if (error) return error.message;
+    revalidatePath(`/users/${otherId}`);
 }

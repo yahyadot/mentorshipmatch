@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase";
 import { redirect, notFound } from "next/navigation";
 import ChatBox from "./ChatBox";
+import SafetyButtons from "./SafetyButtons";
 
 export default async function UserProfile({ params, searchParams }) {
     const { chat } = await searchParams;
@@ -13,13 +14,14 @@ export default async function UserProfile({ params, searchParams }) {
 
     const { data: profile } = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
     if (!profile) notFound();
+    const { data: block } = await supabase.from("blocks").select("blocked_id").eq("blocked_id", id).maybeSingle();
 
     const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
     return (
         <main className="w-full flex-1 grid md:grid-cols-3">
             <div className="md:col-span-2 relative" style={{ backgroundColor: profile.info_color }}>
-                <button className="absolute bg-red-600 top-52 right-4 text-white rounded-full px-4 py-2">Report</button>
+                <SafetyButtons otherId={profile.id} blocked={!!block} />
 
                 <div className="h-48 bg-cover bg-center" style={{
                     backgroundColor: profile.banner_color || "#1f3a6e",
