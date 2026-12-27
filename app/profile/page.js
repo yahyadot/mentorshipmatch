@@ -4,6 +4,7 @@ import BannerPencil from "./BannerPencil";
 import AvatarPencil from "./AvatarPencil";
 import InfoPencil from "./InfoPencil";
 import SchedulePencil from "./SchedulePencil";
+import Link from "next/link";
 
 export default async function Profile() {
 
@@ -25,7 +26,7 @@ export default async function Profile() {
             <div className=" grid md:grid-cols-3 flex-1">
 
                 <div className="md:col-span-2 relative" style={{ backgroundColor: profile.info_color }}>
-                    
+
                     <InfoPencil interests={profile.interests} goals={profile.goals} color={profile.info_color} about={profile.about} />
 
                     <div className="h-48 bg-cover bg-center" style={{
@@ -50,6 +51,10 @@ export default async function Profile() {
 
                         <p className="text-slate-500">@{profile.username}</p>
                         <h2 className="font-bold">{profile.role}</h2>
+                        <div className="mt-2">
+                            <Link href="/messages" className="underline mr-4">Inbox</Link>
+                            <Link href="/search" className="underline">Find People</Link>
+                        </div>
                         <h2 className="text-xl font-bold mt-3">About Me</h2>
                         <p className="whitespace-pre-line">{profile.about || "None"}</p>
                         <h2 className="text-xl font-bold mt-3">Career Goals</h2>
@@ -66,7 +71,7 @@ export default async function Profile() {
                             )}
                         </div>
 
-                        
+
 
                         <h2 className="text-2xl font-bold mt-6">Reviews</h2>
                         <p className="text-gold text-xl">☆☆☆☆☆</p>

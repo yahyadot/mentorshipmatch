@@ -2,8 +2,8 @@
 import { useState, useEffect, useRef } from "react";
 import { getMessages, sendMessage } from "./actions";
 
-export default function ChatBox({ otherId, name, avatar }) {
-    const [open, setOpen] = useState(false);
+export default function ChatBox({ otherId, name, avatar, startOpen}) {
+    const [open, setOpen] = useState(startOpen);
     const [messages, setMessages] = useState([]);
     const [text, setText] = useState("");
     const list = useRef(null);
