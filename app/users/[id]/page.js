@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase";
 import { redirect, notFound } from "next/navigation";
 import ChatBox from "./ChatBox";
 import SafetyButtons from "./SafetyButtons";
+import { requestMentor } from "./actions";
 
 export default async function UserProfile({ params, searchParams }) {
     const { chat } = await searchParams;
@@ -15,6 +16,8 @@ export default async function UserProfile({ params, searchParams }) {
     const { data: profile } = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
     if (!profile) notFound();
     const { data: block } = await supabase.from("blocks").select("blocked_id").eq("blocked_id", id).maybeSingle();
+    const { data: request } = await supabase.from("mentor_requests").select("status")
+        .eq("student_id", user.id).eq("mentor_id", id).maybeSingle();
 
     const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -55,9 +58,15 @@ export default async function UserProfile({ params, searchParams }) {
 
                     <div className="flex gap-2 mt-3">
                         {profile.role === "mentor" && profile.approved && (
-                            <button className="bg-navy text-white rounded-full px-4 py-2">Request Mentor</button>
+                            request ? (
+                                <p className="px-4 py-2 font-bold">Request {request.status}</p>
+                            ) : (
+                                <form action={requestMentor.bind(null, profile.id)}>
+                                    <button className="bg-navy text-white rounded-full px-4 py-2">Request Mentor</button>
+                                </form>
+                            )
                         )}
-                        <ChatBox otherId={profile.id} name={profile.full_name} avatar={profile.avatar_url} startOpen={chat === "1"}/>
+                        <ChatBox otherId={profile.id} name={profile.full_name} avatar={profile.avatar_url} startOpen={chat === "1"} />
                     </div>
 
                     <h2 className="text-2xl font-bold mt-6">Reviews</h2>

@@ -52,6 +52,7 @@ export default async function Profile() {
                         <p className="text-slate-500">@{profile.username}</p>
                         <h2 className="font-bold">{profile.role}</h2>
                         <div className="mt-2">
+                            <Link href="/requests" className="underline mr-4">Requests</Link>
                             <Link href="/messages" className="underline mr-4">Inbox</Link>
                             <Link href="/search" className="underline">Find People</Link>
                         </div>

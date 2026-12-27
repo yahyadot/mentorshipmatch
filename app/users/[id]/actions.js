@@ -33,3 +33,17 @@ export async function setBlocked(otherId, block) {
     if (error) return error.message;
     revalidatePath(`/users/${otherId}`);
 }
+
+export async function requestMentor(mentorId) {
+    const supabase = await createClient();
+    const { error } = await supabase.from("mentor_requests").insert({ mentor_id: mentorId });
+    if (error) throw new Error(error.message);
+    revalidatePath(`/users/${mentorId}`);
+}
+
+export async function answerRequest(requestId, status) {
+    const supabase = await createClient();
+    const { error } = await supabase.from("mentor_requests").update({ status }).eq("id", requestId);
+    if (error) throw new Error(error.message);
+    revalidatePath("/requests");
+}
