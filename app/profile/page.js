@@ -25,7 +25,7 @@ export default async function Profile() {
             <div className=" grid md:grid-cols-3 flex-1">
 
                 <div className="md:col-span-2 relative" style={{ backgroundColor: profile.info_color }}>
-                    <button className="absolute bg-red-600 top-52 right-4 text-white rounded-full px-4 py-2">Report</button>
+                    
                     <InfoPencil interests={profile.interests} goals={profile.goals} color={profile.info_color} about={profile.about} />
 
                     <div className="h-48 bg-cover bg-center" style={{
@@ -66,7 +66,7 @@ export default async function Profile() {
                             )}
                         </div>
 
-                        <button className="bg-navy text-white rounded-full px-4 py-2 mt-2">Request Mentor</button>
+                        
 
                         <h2 className="text-2xl font-bold mt-6">Reviews</h2>
                         <p className="text-gold text-xl">☆☆☆☆☆</p>
