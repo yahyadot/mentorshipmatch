@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase";
 import { redirect, notFound } from "next/navigation";
+import ChatBox from "./ChatBox";
 
 export default async function UserProfile({ params }) {
     const { id } = await params;
@@ -53,7 +54,7 @@ export default async function UserProfile({ params }) {
                         {profile.role === "mentor" && profile.approved && (
                             <button className="bg-navy text-white rounded-full px-4 py-2">Request Mentor</button>
                         )}
-                        <button className="border border-navy rounded-full px-4 py-2">Message</button>
+                        <ChatBox otherId={profile.id} name={profile.full_name} avatar={profile.avatar_url} />
                     </div>
 
                     <h2 className="text-2xl font-bold mt-6">Reviews</h2>
