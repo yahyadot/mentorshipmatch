@@ -4,6 +4,7 @@ import ChatBox from "./ChatBox";
 import SafetyButtons from "./SafetyButtons";
 import { requestMentor } from "./actions";
 import Reviews from "@/app/Reviews";
+import Posts from "@/app/Posts";
 
 export default async function UserProfile({ params, searchParams }) {
     const { chat } = await searchParams;
@@ -29,7 +30,7 @@ export default async function UserProfile({ params, searchParams }) {
 
                 <div className="h-48 bg-cover bg-center" style={{
                     backgroundColor: profile.banner_color || "#1f3a6e",
-                    backgroundImage: profile.banner_url && `url(${profile.banner_url})`,
+                    backgroundImage: profile.banner_url && `url(${profile.banner_Reurl})`,
                 }}></div>
                 <div className="relative w-32 h-32 rounded-full bg-gold bg-cover bg-center -mt-16 ml-6"
                     style={{ backgroundImage: profile.avatar_url && `url(${profile.avatar_url})` }}></div>
@@ -71,6 +72,7 @@ export default async function UserProfile({ params, searchParams }) {
                     </div>
 
                     {profile.role === "mentor" && <Reviews mentorId={profile.id} />}
+                    <Posts userId={profile.id} />
                 </div>
             </div>
 

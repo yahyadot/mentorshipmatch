@@ -6,6 +6,8 @@ import InfoPencil from "./InfoPencil";
 import SchedulePencil from "./SchedulePencil";
 import Link from "next/link";
 import Reviews from "@/app/Reviews";
+import CreatePost from "./CreatePost";
+import Posts from "@/app/Posts";
 
 export default async function Profile() {
 
@@ -76,6 +78,8 @@ export default async function Profile() {
 
 
                         {profile.role === "mentor" && <Reviews mentorId={profile.id} />}
+                        <div className="px-6 mt-3 flex justify-center"><CreatePost /></div>
+                        <Posts className="flex justify-center" userId={profile.id} />
                     </div>
 
                 </div>
