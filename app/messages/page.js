@@ -30,7 +30,7 @@ export default async function Inbox() {
             {[...latest].map(([otherId, m]) => (
                 <Link key={otherId} href={`/users/${otherId}?chat=1`} className="block bg-white rounded-xl border border-slate-300 p-4 mb-3">
                     <h2 className="font-bold">{people?.find((p) => p.id === otherId)?.full_name}</h2>
-                    <p className="text-slate-500 truncate">{m.sender_id === user.id && "You: "}{m.body}</p>
+                    <p className="text-slate-500 truncate">{m.sender_id === user.id && "You: "}{m.body.startsWith("/posts/") ? "Shared a post" : m.body}</p>
                 </Link>
             ))}
             {latest.size === 0 && <p>No messages yet.</p>}

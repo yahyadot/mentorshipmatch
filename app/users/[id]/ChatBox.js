@@ -43,7 +43,7 @@ export default function ChatBox({ otherId, name, avatar, startOpen}) {
 
                     <div ref={list} className="h-72 overflow-y-auto p-3 flex flex-col gap-2">
                         {messages.map((m) => (
-                            <p key={m.id} className={`max-w-[75%] break-words rounded-2xl px-3 py-2 text-sm ${m.sender_id === otherId ? "self-start bg-slate-100" : "self-end bg-navy text-white"}`}>{m.body}</p>
+                            <p key={m.id} className={`max-w-[75%] break-words rounded-2xl px-3 py-2 text-sm ${m.sender_id === otherId ? "self-start bg-slate-100" : "self-end bg-navy text-white"}`}>{m.body.startsWith("/posts/") ? <a href={m.body} className="underline">View shared post</a> : m.body}</p>
                         ))}
                     </div>
 
